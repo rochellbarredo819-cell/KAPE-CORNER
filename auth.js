@@ -2,25 +2,31 @@
 "use strict";
 
 const SESSION_KEY = "kapeCorner.session.v1";
+const USERS_KEY = "kapeCorner.users.v1";
 
-// ADMIN ACCOUNT
 const ADMIN_EMAIL = "admin@kapecorner.com";
 const ADMIN_PASSWORD = "KapeCorner123";
 
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
-  loginForm.addEventListener("submit", function(event) {
+  loginForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    const email = document.getElementById("email")
-      .value.trim().toLowerCase();
+    const email = document.getElementById("email").value
+      .trim()
+      .toLowerCase();
 
     const password = document.getElementById("password").value;
-
     const error = document.getElementById("loginError");
 
     error.textContent = "";
+
+    // Check empty fields
+    if (!email || !password) {
+      error.textContent = "Please enter your email and password.";
+      return;
+    }
 
     // ADMIN LOGIN
     if (
@@ -33,32 +39,41 @@ if (loginForm) {
         role: "admin"
       }));
 
-      window.location.href = "admin.html";
+      window.location.replace("admin.html");
       return;
     }
 
     // CUSTOMER LOGIN
-    const users = JSON.parse(
-      localStorage.getItem("kapeCorner.users.v1") || "[]"
-    );
+    let users = [];
+
+    try {
+      users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+
+      if (!Array.isArray(users)) {
+        users = [];
+      }
+    } catch (e) {
+      users = [];
+    }
 
     const customer = users.find(user =>
-      user.email?.toLowerCase() === email &&
+      user &&
+      typeof user.email === "string" &&
+      user.email.trim().toLowerCase() === email &&
       user.password === password
     );
 
     if (customer) {
       localStorage.setItem(SESSION_KEY, JSON.stringify({
-        name: customer.name,
+        name: customer.name || "Customer",
         email: customer.email,
         role: "customer"
       }));
 
-      window.location.href = "index.html";
+      window.location.replace("index.html");
       return;
     }
 
-    // INVALID LOGIN
     error.textContent = "Incorrect email or password.";
   });
 }
