@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Kape Corner</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #3b241b, #8b6048);
+      padding: 20px;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+      background: #fffaf3;
+      padding: 40px 32px;
+      border-radius: 18px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 55px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      color: #4b2e22;
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #806b5e;
+      margin-bottom: 30px;
+    }
+
+    .field {
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      color: #4b2e22;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d8c5b5;
+      border-radius: 8px;
+      outline: none;
+      font-size: 15px;
+      background: white;
+    }
+
+    input:focus {
+      border-color: #8b6048;
+      box-shadow: 0 0 0 2px rgba(139,96,72,0.15);
+    }
+
+    .error {
+      color: #c0392b;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .login-button {
+      width: 100%;
+      padding: 14px;
+      background: #6d4633;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-button:hover {
+      background: #4b2e22;
+    }
+
+    .register {
+      margin-top: 22px;
+      color: #806b5e;
+      font-size: 14px;
+    }
+
+    .register a {
+      color: #6d4633;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .register a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .login-container {
+        padding: 32px 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="login-container">
+
+    <div class="logo">☕</div>
+
+    <h1>Kape Corner</h1>
+    <p class="subtitle">Welcome back! Please login.</p>
+
+    <form id="loginForm">
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter your email"
+          required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter your password"
+          required>
+      </div>
+
+      <p id="loginError" class="error" role="alert"></p>
+
+      <button type="submit" class="login-button">
+        Login
+      </button>
+
+    </form>
+
+    <p class="register">
+      Don't have an account?
+      <a href="register.html">Register here</a>
+    </p>
+
+  </main>
+
+  <script src="auth.js"></script>
+
+</body>
+  </html>
