@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Admin Dashboard | Kape Corner</title>
+
+  <link rel="stylesheet" href="css/admin.css">
+  
+  <script>
+    (function () {
+      const session = JSON.parse(
+        localStorage.getItem("kapeCorner.session.v1") || "null"
+      );
+
+      if (!session || session.role !== "admin") {
+        window.location.replace("login.html");
+      }
+    })();
+  </script>
+</head>
+
+<body>
+
+  <div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <h2>Kape Corner</h2>
+      <p class="admin-label">ADMIN PANEL</p>
+
+      <nav>
+        <a href="#overview" class="active">Dashboard</a>
+        <a href="#orders">Manage Orders</a>
+        <a href="#products">Products</a>
+        <a href="#customers">Customers</a>
+        <a href="#sales">Sales Report</a>
+      </nav>
+
+      <button id="logoutBtn" class="logout-btn">
+        Logout
+      </button>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p>Welcome to Kape Corner Management System!</p>
+        </div>
+
+        <div class="admin-profile">
+          <span>Administrator</span>
+        </div>
+      </header>
+
+      <!-- OVERVIEW -->
+      <section id="overview">
+
+        <h2>Overview</h2>
+
+        <div class="stats-container">
+
+          <div class="stat-card">
+            <h3>Total Orders</h3>
+            <p id="totalOrders">0</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Total Sales</h3>
+            <p id="totalSales">₱0.00</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Pending Orders</h3>
+            <p id="pendingOrders">0</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Completed Orders</h3>
+            <p id="completedOrders">0</p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ORDERS -->
+      <section id="orders">
+
+        <h2>Manage Orders</h2>
+
+        <div class="table-container">
+
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody id="ordersTable">
+              <tr>
+                <td colspan="6">No orders available.</td>
+              </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+      <!-- PRODUCTS -->
+      <section id="products">
+
+        <h2>Products</h2>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Product Name</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+
+            <tbody id="productsTable">
+              <tr>
+                <td colspan="2">Loading products...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- CUSTOMERS -->
+      <section id="customers">
+
+        <h2>Customer Records</h2>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer Name</th>
+                <th>Total Orders</th>
+              </tr>
+            </thead>
+
+            <tbody id="customersTable">
+              <tr>
+                <td colspan="2">No customer records.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- SALES -->
+      <section id="sales">
+
+        <h2>Sales Report</h2>
+
+        <div class="sales-card">
+          <h3>Total Sales</h3>
+          <p id="salesReport">₱0.00</p>
+        </div>
+
+      </section>
+
+      <footer>
+        © 2026 Kape Corner | Admin Dashboard
+      </footer>
+
+    </main>
+
+  </div>
+
+  <script src="js/admin.js"></script>
+
+</body>
+</html>
